@@ -1,0 +1,242 @@
+[
+ {
+  "appeared": 0.0,
+  "kind": "new",
+  "seconds_to_describe": 0.38,
+  "speak_at": 1.88,
+  "source": "text",
+  "text": "New slide: FOSS4G. Melbourne 20-23 Nov 2018. SotM. Oceania."
+ },
+ {
+  "appeared": 2.0,
+  "kind": "new",
+  "seconds_to_describe": 0.39,
+  "speak_at": 4.39,
+  "source": "text",
+  "text": "New slide: koordinates. Falling off the edge of the world. Dealing with the antimeridian in spatial software."
+ },
+ {
+  "appeared": 19.5,
+  "kind": "new",
+  "seconds_to_describe": 3.8,
+  "speak_at": 28.45,
+  "source": "picture",
+  "text": "A map of New Zealand showing the island with blue for water and various land areas in different colors. The map includes a zoomable section and a legend on the left."
+ },
+ {
+  "appeared": 53.0,
+  "kind": "new",
+  "seconds_to_describe": 3.35,
+  "speak_at": 59.85,
+  "source": "picture",
+  "text": "New slide: Customer data, available in any projection. A digital map showing a coastal region with a yellow background. It features a detailed, irregular outline of landmasses and water bodies in various shades of gray and brown."
+ },
+ {
+  "appeared": 96.5,
+  "kind": "update",
+  "seconds_to_describe": 0.43,
+  "speak_at": 101.85,
+  "source": "picture",
+  "text": "Something small was marked in the bottom right of the screen."
+ },
+ {
+  "appeared": 107.5,
+  "kind": "new",
+  "seconds_to_describe": 3.32,
+  "speak_at": 111.82,
+  "source": "picture",
+  "text": "New slide: Finding EPSG:3994 bounds. A screenshot of a web browser showing a map. The map is a Mercator 41 projection, with a blue box highlighting a region on a world map."
+ },
+ {
+  "appeared": 140.5,
+  "kind": "update",
+  "seconds_to_describe": 0.33,
+  "speak_at": 141.83,
+  "source": "text",
+  "text": "Added: Projected bounds."
+ },
+ {
+  "appeared": 156.0,
+  "kind": "new",
+  "seconds_to_describe": 3.55,
+  "speak_at": 160.8,
+  "source": "picture",
+  "text": "New slide: EPSG:3994 bounds, in EPSG:3994 itself. A blue map on a teal background, showing a shape that looks like a landmass. The map is a digital representation of a region, with the blue area being the main feature."
+ },
+ {
+  "appeared": 193.5,
+  "kind": "update",
+  "seconds_to_describe": 0.35,
+  "speak_at": 195.05,
+  "source": "text",
+  "text": "Title now reads: EPSG:3994 bounds, in WGS84."
+ },
+ {
+  "appeared": 237.0,
+  "kind": "update",
+  "seconds_to_describe": 0.41,
+  "speak_at": 238.45,
+  "source": "picture",
+  "text": "Something small was marked in the middle of the screen."
+ },
+ {
+  "appeared": 261.5,
+  "kind": "new",
+  "seconds_to_describe": 3.84,
+  "speak_at": 266.85,
+  "source": "picture",
+  "text": "New slide: How NOT to represent a box. A map showing a region on a world map. A blue box is highlighted on the map, with coordinates listed as (-170, -60, 155, -25)."
+ },
+ {
+  "appeared": 322.5,
+  "kind": "update",
+  "seconds_to_describe": 1.0,
+  "speak_at": 326.65,
+  "source": "text",
+  "text": "Added: (West, South, East, North)."
+ },
+ {
+  "appeared": 351.0,
+  "kind": "new",
+  "seconds_to_describe": 4.29,
+  "speak_at": 356.65,
+  "source": "picture",
+  "text": "New slide: Projecting to a global CRS. A screenshot of a computer screen showing a GIS software interface. A yellow background with three brown, horizontal, elongated shapes. A toolbar at the top with various icons."
+ },
+ {
+  "appeared": 407.0,
+  "kind": "new",
+  "seconds_to_describe": 3.94,
+  "speak_at": 412.8,
+  "source": "picture",
+  "text": "New slide: One geometry before reprojecting. A yellow chart with a purple shape. The shape is a polygon with a jagged edge, resembling a pixelated outline. It's on a grid with vertical lines and labeled axes."
+ },
+ {
+  "appeared": 445.0,
+  "kind": "new",
+  "seconds_to_describe": 3.93,
+  "speak_at": 449.93,
+  "source": "picture",
+  "text": "New slide: Reprojection occurs one point at a time. A chart with two graphs. The left graph shows a purple area on a yellow background. The right graph has a purple area with a staircase-like pattern."
+ },
+ {
+  "appeared": 511.5,
+  "kind": "new",
+  "seconds_to_describe": 4.26,
+  "speak_at": 517.85,
+  "source": "picture",
+  "text": "New slide: Detecting badly-wrapped polygons. A diagram of a purple polygon with numbered points on its edges. The points are arranged in a complex, irregular shape."
+ },
+ {
+  "appeared": 531.5,
+  "kind": "new",
+  "seconds_to_describe": 4.61,
+  "speak_at": 537.4,
+  "source": "picture",
+  "text": "A diagram showing two rectangles with numbers on their edges. The left rectangle is smaller and purple, the right is larger and yellow."
+ },
+ {
+  "appeared": 574.5,
+  "kind": "new",
+  "seconds_to_describe": 1.67,
+  "speak_at": 579.8,
+  "source": "text",
+  "text": "New slide: OGC defines Polygons as counter clockwise'. 6.1.11 Polygon, Triangle. 6.1.11.1 Description. And 3 more lines."
+ },
+ {
+  "appeared": 603.5,
+  "kind": "update",
+  "seconds_to_describe": 1.55,
+  "speak_at": 606.4,
+  "source": "text",
+  "text": "Added: Everyone ignores this - polygons in practice always seem to be clockwise."
+ },
+ {
+  "appeared": 631.5,
+  "kind": "new",
+  "seconds_to_describe": 3.62,
+  "speak_at": 637.2,
+  "source": "picture",
+  "text": "New slide: Fixing badly wrapped polygons, algorithmically. A diagram showing two polygons. The left one is jagged and the right one is more regular. The left has a large gap and the right has smaller gaps."
+ },
+ {
+  "appeared": 723.0,
+  "kind": "new",
+  "seconds_to_describe": 4.56,
+  "speak_at": 729.8,
+  "source": "picture",
+  "text": "New slide: Fixed polygon. A pixelated pink shape on a yellow background."
+ },
+ {
+  "appeared": 777.0,
+  "kind": "update",
+  "seconds_to_describe": 0.85,
+  "speak_at": 778.85,
+  "source": "text",
+  "text": "Title now reads: Other interesting problems."
+ },
+ {
+  "appeared": 780.0,
+  "kind": "update",
+  "seconds_to_describe": 0.57,
+  "speak_at": 781.57,
+  "source": "text",
+  "text": "Title now reads: Other interesting problems nightmares."
+ },
+ {
+  "appeared": 786.0,
+  "kind": "update",
+  "seconds_to_describe": 0.55,
+  "speak_at": 788.6,
+  "source": "text",
+  "text": "Added: Linestrings are different than polygons."
+ },
+ {
+  "appeared": 795.5,
+  "kind": "update",
+  "seconds_to_describe": 0.53,
+  "speak_at": 803.53,
+  "source": "text",
+  "text": "Added: Someone might actually obey the OGC."
+ },
+ {
+  "appeared": 808.0,
+  "kind": "update",
+  "seconds_to_describe": 0.66,
+  "speak_at": 811.2,
+  "source": "text",
+  "text": "Added: Multi-geometries present more challenges."
+ },
+ {
+  "appeared": 826.0,
+  "kind": "update",
+  "seconds_to_describe": 0.64,
+  "speak_at": 828.95,
+  "source": "text",
+  "text": "Added: The next slide."
+ },
+ {
+  "appeared": 834.0,
+  "kind": "new",
+  "seconds_to_describe": 4.61,
+  "speak_at": 840.85,
+  "source": "picture",
+  "text": "A world map showing continents in white on a blue background. A browser window is open with a map of the world."
+ },
+ {
+  "appeared": 855.5,
+  "kind": "new",
+  "seconds_to_describe": 1.22,
+  "speak_at": 857.72,
+  "source": "text",
+  "text": "New slide: Good luck."
+ },
+ {
+  "appeared": 862.0,
+  "kind": "camera",
+  "seconds_to_describe": 0.0,
+  "speak_at": 868.0,
+  "source": "camera",
+  "text": "Only the camera is showing now."
+ }
+]

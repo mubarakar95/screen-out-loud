@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Out Loud</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f4f1ea; --ink: #1c2321; --soft: #56605c; --card: #fffdf8; --line: #cfc9bb; --go: #0b5d4b; --go-ink: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141917; --ink: #eef0ea; --soft: #aab4af; --card: #1d2421; --line: #3a4440; --go: #7fd6bd; --go-ink: #0c1613; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1.125rem/1.55 ui-sans-serif, system-ui, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 2.25rem; line-height: 1.1; margin: 0 0 .75rem; letter-spacing: -.02em; }
+  p { margin: 0 0 1rem; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0; }
+  button { font: inherit; font-weight: 600; padding: .75rem 1.25rem; min-height: 3rem; border-radius: .5rem; border: 2px solid var(--go); background: transparent; color: var(--ink); cursor: pointer; }
+  button.main { background: var(--go); color: var(--go-ink); }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 3px solid #d97706; outline-offset: 3px; }
+  label { display: flex; gap: .6rem; align-items: center; min-height: 3rem; }
+  input { width: 1.4rem; height: 1.4rem; accent-color: var(--go); }
+  h2 { font-size: 1.125rem; margin: 2rem 0 .5rem; }
+  #latest { background: var(--card); border: 1px solid var(--line); border-radius: .5rem; padding: 1rem 1.25rem; min-height: 5rem; font-size: 1.375rem; white-space: pre-line; overflow-wrap: anywhere; }
+  ol { padding: 0; list-style: none; margin: 0; color: var(--soft); }
+  li { padding: .5rem 0; border-top: 1px solid var(--line); white-space: pre-line; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Screen Out Loud</h1>
+  <p>Share the window your meeting is in. When something new appears on the shared screen, you'll hear what it is.</p>
+  <p id="status" role="status">Not listening to a screen yet.</p>
+  <div class="row">
+    <button class="main" id="start">Choose a window</button>
+    <button id="ask" disabled>Read everything on screen</button>
+    <button id="stop" disabled>Stop</button>
+  </div>
+  <label><input type="checkbox" id="voice"> Use the browser's voice (leave off if you use a screen reader)</label>
+  <h2 id="now">Latest</h2>
+  <div id="latest" aria-live="polite" aria-labelledby="now"></div>
+  <h2>Earlier</h2>
+  <ol id="earlier"></ol>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let stream, socket, timer, video, tries = 0;
+const canvas = document.createElement("canvas");
+
+function say(text) {
+  if ($("latest").textContent) {
+    const li = document.createElement("li");
+    li.textContent = $("latest").textContent;
+    $("earlier").prepend(li);
+    while ($("earlier").children.length > 30) $("earlier").lastChild.remove();
+  }
+  $("latest").textContent = text;
+  if ($("voice").checked) speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+}
+
+function connect() {
+  socket = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/live`);
+  socket.onopen = () => { tries = 0; $("status").textContent = "Watching the screen."; };
+  socket.onmessage = (e) => say(JSON.parse(e.data).text);
+  socket.onclose = () => {
+    if (!stream) return;
+    $("status").textContent = "Lost the connection. Trying again.";
+    setTimeout(() => stream && connect(), Math.min(8000, 500 * 2 ** tries++));
+  };
+}
+
+function send() {
+  if (!video.videoWidth || socket.readyState !== 1 || socket.bufferedAmount > 1e6) return;
+  const scale = Math.min(1, 1280 / video.videoWidth);
+  canvas.width = Math.round(video.videoWidth * scale);
+  canvas.height = Math.round(video.videoHeight * scale);
+  canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+  canvas.toBlob((b) => b && socket.readyState === 1 && socket.send(b), "image/jpeg", 0.8);
+}
+
+function stop() {
+  clearInterval(timer);
+  stream?.getTracks().forEach((t) => t.stop());
+  stream = null;
+  socket?.close();
+  speechSynthesis.cancel();
+  $("start").disabled = false; $("ask").disabled = $("stop").disabled = true;
+  $("status").textContent = "Stopped.";
+}
+
+$("start").onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5 }, audio: false });
+  } catch {
+    $("status").textContent = "No window was chosen.";
+    return;
+  }
+  video = Object.assign(document.createElement("video"), { srcObject: stream, muted: true });
+  await video.play();
+  stream.getVideoTracks()[0].onended = stop;
+  $("start").disabled = true; $("ask").disabled = $("stop").disabled = false;
+  connect();
+  timer = setInterval(send, 500);
+};
+$("stop").onclick = stop;
+$("ask").onclick = () => socket?.readyState === 1 && socket.send('{"ask":"everything"}');
+</script>
+</body>
+</html>
