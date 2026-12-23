@@ -6,3 +6,4 @@ tests
 infra
 docs
 **/__pycache__
+app

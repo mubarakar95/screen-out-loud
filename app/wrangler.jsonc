@@ -1,0 +1,6 @@
+// The app is only files: build it, then "npx wrangler deploy" from this folder puts dist/ on Cloudflare.
+{
+  "name": "screen-out-loud",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "dist" }
+}

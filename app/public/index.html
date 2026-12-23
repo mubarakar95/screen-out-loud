@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Out Loud</title>
+<meta name="description" content="Hear what's on a shared screen in a meeting. For people who can't see it. Runs on your own computer.">
+<meta name="theme-color" content="#0f1412">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/192.png">
+<link rel="preload" href="./fonts/Figtree-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <p class="name">Screen Out Loud</p>
+  <button id="install" class="quiet" hidden>Install the app</button>
+</header>
+<main>
+  <section aria-labelledby="top">
+    <h1 id="top">Hear what's on the shared screen</h1>
+    <p>Choose the window or tab your meeting is in. When something new is shown, you'll hear what it is. Everything happens on this computer.</p>
+    <p id="status" role="status">Getting ready…</p>
+    <div class="row">
+      <button id="start" class="main" disabled>Choose meeting window</button>
+      <button id="sample" disabled>Try it with a sample talk</button>
+      <button id="stop" hidden>Stop</button>
+    </div>
+  </section>
+
+  <figure id="stage" hidden>
+    <video id="film" playsinline preload="none" aria-label="Sample talk"></video>
+    <figcaption>From “<a href="https://av.tib.eu/media/40826">Falling off the edge of the world</a>” by Craig de Stigter, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened.</figcaption>
+  </figure>
+
+  <section aria-labelledby="now">
+    <h2 id="now">Latest</h2>
+    <p id="latest">Nothing yet.</p>
+    <div class="row" role="group" aria-label="About the screen">
+      <button id="all" disabled>Read all the text</button>
+      <button id="describe" disabled>Describe the picture</button>
+      <button id="again" disabled>Say that again</button>
+      <button id="hush" disabled>Stop talking</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="setup">
+    <h2 id="setup">Settings</h2>
+    <div class="option">
+      <label><input type="checkbox" id="pictures"> Describe pictures</label>
+      <p id="pictures-note">One download of about 670 MB. Without it, you hear only the words on the screen.</p>
+      <progress id="pictures-bar" max="100" value="0" aria-label="Picture download" hidden></progress>
+    </div>
+    <div class="option">
+      <label><input type="checkbox" id="listening"> Listen to the speaker</label>
+      <p id="listening-note">One download of about 65 MB. Skips what the speaker already said, and waits for a pause. Works when you share sound with the window.</p>
+      <progress id="listening-bar" max="100" value="0" aria-label="Listening download" hidden></progress>
+    </div>
+    <fieldset>
+      <legend>Who speaks</legend>
+      <label><input type="radio" name="who" value="voice" checked> This app's voice, so you hear it while you're in the meeting window</label>
+      <label><input type="radio" name="who" value="reader"> My screen reader, only while this page is in front</label>
+    </fieldset>
+    <div id="voices" class="row">
+      <label class="stack">Voice <select id="voice"></select></label>
+      <label class="stack">Speed <select id="speed"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.7">Faster</option><option value="2.2">Fastest</option></select></label>
+      <button id="try">Test the voice</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="earlier">
+    <h2 id="earlier">What was shown</h2>
+    <p id="none">Each slide is listed here with its words, so you can read it later.</p>
+    <ol id="list"></ol>
+    <button id="save" hidden>Save as a text file</button>
+  </section>
+
+  <section aria-labelledby="know">
+    <h2 id="know">Good to know</h2>
+    <ul>
+      <li>Picture descriptions are often partly wrong: 4 of 13 in our own check had a wrong detail. They always start with “Picture”. Ask the speaker when it matters.</li>
+      <li>Nothing you share is uploaded or recorded. The list above is gone when you close the page, unless you save it.</li>
+      <li>Only share meetings you're allowed to use tools like this in.</li>
+    </ul>
+    <p><a href="https://github.com/mubarakar95/screen-out-loud">Source code and limits</a></p>
+  </section>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

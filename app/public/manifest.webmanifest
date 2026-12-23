@@ -1,0 +1,10 @@
+{
+  "id": "./", "name": "Screen Out Loud", "short_name": "Screen Out Loud", "start_url": "./", "scope": "./", "display": "standalone", "lang": "en",
+  "description": "Hear what's on a shared screen in a meeting. For people who can't see it.",
+  "background_color": "#0f1412", "theme_color": "#0f1412", "categories": ["accessibility", "productivity", "utilities"],
+  "icons": [
+    { "src": "./icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

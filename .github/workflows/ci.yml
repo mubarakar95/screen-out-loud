@@ -18,3 +18,14 @@ jobs:
       - run: docker build -t screen-out-loud:dev .
       # the container once lacked a library that only the test tools installed
       - run: docker run --rm --network none --read-only --tmpfs /tmp screen-out-loud:dev python -c "import websockets, screenoutloud.app"
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

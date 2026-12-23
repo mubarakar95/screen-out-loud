@@ -1,0 +1,2 @@
+det.onnx, rec.onnx and characters.txt are the PP-OCRv6 small models by the PaddleOCR authors (Baidu),
+in the ONNX form distributed by RapidOCR 3.10.1. Apache License 2.0, see LICENSE.txt. Unchanged.

@@ -10,28 +10,34 @@ Screen Out Loud watches the shared screen, notices when something new appears, a
 [Watch the demo](docs/demo.mp4) (55 seconds, with sound). About six minutes into a real talk the speaker says "this happened, and it's a bit
 confusing". The picture he means had already been described: *"A yellow background with three brown, horizontal, elongated shapes."*
 
+**[Open the app](https://screen-out-loud.mubarakar95.workers.dev)** in Chrome or Edge on a computer, and choose "Try it with a sample talk". Nothing to sign up for, and nothing from your meeting leaves your computer.
+
 ## What it does
 
 - **Notices real changes only.** It finds the speaker's camera tile by itself and ignores it.
 - **Reads what was added**, not the whole slide again.
-- **Describes pictures** with a small vision model on your own Mac.
-- **Leaves out what the speaker already said** (recordings only for now, see Limits).
+- **Describes pictures** with a small vision model on your own computer. These always start with "Picture".
+- **Listens to the speaker**, so it can wait for a pause and leave out what they already said.
+- **Keeps a list of every slide** with its words, which you can save as a text file.
+- **Works while you're in the meeting window**, and without internet once it's set up.
 - **Admits doubt.** A tiny mark is located ("something small was marked in the bottom right"), not guessed at.
 - **Reads everything on request**, through your own screen reader or the browser's voice.
 
 ## Try it
 
-You need [uv](https://docs.astral.sh/uv/).
+Open **https://screen-out-loud.mubarakar95.workers.dev** in Chrome or Edge and choose **Try it with a sample talk**, or the window your meeting is in.
+Reading text works straight away. Two optional downloads add the rest: picture descriptions (670 MB) and listening (65 MB).
+To share sound from a meeting, pick its browser tab. Whether a desktop app's window can share sound depends on your computer.
+
+To run it from the code, you need [Node.js](https://nodejs.org) 22 or newer:
 
 ```bash
-uv sync --extra mac                          # leave out "--extra mac" if you aren't on an Apple silicon Mac
-SOL_PICTURES=mac uv run --extra mac uvicorn screenoutloud.app:app --port 8000
+cd app
+npm ci
+npm run dev -- --hosted                      # then open http://localhost:8092
 ```
 
-Open http://localhost:8000 and choose the window your meeting is in. The first start downloads the vision model (1.8 GB).
-Without `SOL_PICTURES=mac` it reads text and tells you when there's a picture it can't describe.
-
-A recording works too, and needs `ffmpeg`:
+The first version, in Python, is still here in `screenoutloud/`. It has a bigger picture model for Apple silicon Macs, and can work through a recording:
 
 ```bash
 uv run --extra mac python -m screenoutloud.recording talk.mp4 --transcript talk.json --out report.json
@@ -39,31 +45,37 @@ uv run --extra mac python -m screenoutloud.recording talk.mp4 --transcript talk.
 
 ## How well does it work?
 
-Tested on **one** recorded talk of 17 minutes ([full report](docs/demo_report.json)), and tuned while looking at it.
-So this shows that it works, not how often it's right on other talks.
+Tested on **one** recorded talk of 17 minutes, and tuned while looking at it.
+So this shows that it works, not how often it's right on other talks. Measured on a MacBook with an M1 chip and 8 GB of memory.
 
-| | |
-|---|---|
-| Screen changes reported after the first picture | 28, all real. I found none missed when checking frames 13 seconds apart |
-| Picture descriptions, checked by eye | 12 of 13 fair, 1 misleading |
-| Time to read text / describe a picture (M1, 8 GB) | about 0.5 s / 3 to 5 s |
+| | The app (in Chrome) | Python version (Mac) |
+|---|---|---|
+| Screen changes reported after the first picture | 28 | the same 28, all real. I found none missed when checking frames 13 seconds apart |
+| Lines of text read the same by both | 195 of 211 | |
+| Picture descriptions, checked by eye | 9 of 13 fair, 4 with a wrong detail | 12 of 13 fair, 1 misleading ([report](docs/demo_report.json)) |
+| Time to describe a picture | 2 to 3 s, but 4 to 10 s when the computer was short of memory | 3 to 5 s |
 
-The misleading one is at 10:31: it read one split shape as two shapes.
+The app was also tested by sharing a real browser tab while the app's own tab was hidden, offline, and with an automatic
+accessibility check (axe, no problems found). `node app/tools/check.mjs ADDRESS` checks a first visit, a second visit, installing and offline use. An automatic check finds only some problems, so it doesn't replace blind testers.
 
 ## Limits
 
 - **No blind person has tested it yet.** That comes next, and it matters more than anything above.
-- Live, it doesn't listen to the speaker yet, so it can repeat something they just said.
 - The vision model is small. It gets shapes and layout, but can misread diagrams, so treat a description as a hint.
-- English only. Pictures are described on Apple silicon Macs only.
+  Small windows make it worse: a map smeared into brown stripes became "a horizontal metallic tube" when shared at 800 by 410 pixels.
+- English only. Chrome or Edge on a computer only: phones, Safari and Firefox can't share a window with a page this way yet.
+- Tested on one Mac. Windows is where most screen reader users are, and it hasn't been tried there.
+- With 8 GB of memory, describing pictures can slow down other programs.
 - Share only what you're allowed to: other people in the meeting may expect that nothing is analysed.
 
 ## Privacy
 
 Run on your own computer, nothing leaves it. Pictures are kept in memory while they're looked at, and never saved.
-The Kubernetes setup blocks all outgoing traffic.
+The app fetches its models from Hugging Face the first time, which sees an ordinary download and none of your meeting.
 
-## Running it for more people
+## The server version
+
+The Python version can also run as a server. The app doesn't need this.
 
 | | Checked how |
 |---|---|
@@ -89,4 +101,4 @@ The code is [MIT](LICENSE).
 
 The demo uses ["Falling off the edge of the world"](https://av.tib.eu/media/40826) by Craig de Stigter (doi:10.5446/40826),
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shortened, with a voice added. Text reading: RapidOCR (Apache 2.0).
-Pictures: Qwen3-VL-2B (Apache 2.0). Font: Figtree (SIL Open Font License, `assets/OFL.txt`).
+Pictures: Qwen3.5-0.8B in the app, Qwen3-VL-2B in Python (both Apache 2.0). Listening: Moonshine Base (MIT). In the browser: ONNX Runtime Web (MIT) and Transformers.js (Apache 2.0). Font: Figtree (SIL Open Font License, `assets/OFL.txt`).
